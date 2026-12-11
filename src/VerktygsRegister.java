@@ -75,7 +75,5 @@ public class VerktygsRegister {
 
         return null;
     }
-    public String getNamn() {
-        return namn;
-    }
+
 }
