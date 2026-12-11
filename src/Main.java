@@ -12,6 +12,7 @@ public class Main {
         spikpistol.showInfo();
         hammare.showInfo();
         boolean meny = true;
+        Inloggning inloggning = new Inloggning();
 
         while (meny) {
             System.out.println("1. Visa verktyg");
@@ -29,22 +30,32 @@ public class Main {
             if (nummer == 1) {
                 System.out.println("Alla verktyg");
                 register.visaAllaVerktyg();
-            }else if (nummer == 2) {
+            } else if (nummer == 2) {
                 System.out.println();
-            }else if (nummer == 3) {
+            } else if (nummer == 3) {
                 System.out.println();
-            }else if (nummer == 4) {
+            } else if (nummer == 4) {
                 System.out.println();
-            }else if (nummer == 5) {
+            } else if (nummer == 5) {
                 System.out.println();
-            }else if (nummer == 6) {
-                System.out.println();
-            }else if (nummer == 7) {
-                System.out.println("Programmet avslutas");
-                break;
+            } else if (nummer == 6) {
+                System.out.println("Användarnamn:");
+                String anvandarnamn = scanner.nextLine();
+
+                System.out.println("Lösenord:");
+                String losenord = scanner.nextLine();
+
+                if (inloggning.loggaIn(anvandarnamn, losenord)) {
+
+                    System.out.println("Inloggad som: " +
+                            inloggning.getRoll());
+
+                } else if (nummer == 7) {
+                    System.out.println("Programmet avslutas");
+                    break;
+                }
             }
+
         }
-
-
     }
 }
