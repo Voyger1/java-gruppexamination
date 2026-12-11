@@ -31,7 +31,16 @@ public class Main {
                 System.out.println("Alla verktyg");
                 register.visaAllaVerktyg();
             } else if (nummer == 2) {
-                System.out.println();
+                System.out.println("Ange namn på verktyg:");
+                String namn = scanner.nextLine();
+
+                Verktyg hittatVerktyg = register.sokVerktyg(namn);
+
+                if (hittatVerktyg != null) {
+                    hittatVerktyg.showInfo();
+                } else {
+                    System.out.println("Verktyget hittades inte.");
+                }
             } else if (nummer == 3) {
                 System.out.println();
             } else if (nummer == 4) {

@@ -64,4 +64,18 @@ public class VerktygsRegister {
             System.out.println("-------------------");
         }
     }
+    public Verktyg sokVerktyg(String namn) {
+
+        for (Verktyg verktyg : verktygLista) {
+
+            if (verktyg.getNamn().equalsIgnoreCase(namn)) {
+                return verktyg;
+            }
+        }
+
+        return null;
+    }
+    public String getNamn() {
+        return namn;
+    }
 }
