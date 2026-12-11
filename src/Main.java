@@ -8,6 +8,7 @@ public class Main {
         System.out.println();
         ElVerktyg spikpistol = new ElVerktyg("spikpistol", 200, 500, 18);
         ManuelltVerktyg hammare = new ManuelltVerktyg("hammare", 70);
+        VerktygsRegister register = new VerktygsRegister();
         spikpistol.showInfo();
         hammare.showInfo();
         boolean meny = true;
@@ -25,7 +26,20 @@ public class Main {
             String rad = scanner.nextLine().strip();
             int nummer = Integer.parseInt(rad);
 
-            if (nummer == 7) {
+            if (nummer == 1) {
+                System.out.println("Alla verktyg");
+                register.visaAllaVerktyg();
+            }else if (nummer == 2) {
+                System.out.println();
+            }else if (nummer == 3) {
+                System.out.println();
+            }else if (nummer == 4) {
+                System.out.println();
+            }else if (nummer == 5) {
+                System.out.println();
+            }else if (nummer == 6) {
+                System.out.println();
+            }else if (nummer == 7) {
                 System.out.println("Programmet avslutas");
                 break;
             }
