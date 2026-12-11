@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -8,6 +10,26 @@ public class Main {
         ManuelltVerktyg hammare = new ManuelltVerktyg("hammare", 70);
         spikpistol.showInfo();
         hammare.showInfo();
+        boolean meny = true;
+
+        while (meny) {
+            System.out.println("1. Visa verktyg");
+            System.out.println("2. sök verktyg");
+            System.out.println("3. Lägg till verktyg");
+            System.out.println("4. Ändra verktyg");
+            System.out.println("5. Ta bort verktyg");
+            System.out.println("6. Logga in");
+            System.out.println("7. Avsluta");
+
+            Scanner scanner = new Scanner(System.in);
+            String rad = scanner.nextLine().strip();
+            int nummer = Integer.parseInt(rad);
+
+            if (nummer == 7) {
+                System.out.println("Programmet avslutas");
+                break;
+            }
+        }
 
 
     }
