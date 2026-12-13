@@ -3,18 +3,15 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-
-        System.out.println("Välkommen till Verktygsboden!");
         System.out.println();
-        ElVerktyg spikpistol = new ElVerktyg("spikpistol", 200, 500, 18);
-        ManuelltVerktyg hammare = new ManuelltVerktyg("hammare", 70);
+        System.out.println("Välkommen till Verktygsboden!");
+
         VerktygsRegister register = new VerktygsRegister();
-        spikpistol.showInfo();
-        hammare.showInfo();
         boolean meny = true;
         Inloggning inloggning = new Inloggning();
 
         while (meny) {
+            System.out.println("=====MENY=====");
             System.out.println("1. Visa verktyg");
             System.out.println("2. sök verktyg");
             System.out.println("3. Lägg till verktyg");
@@ -22,6 +19,7 @@ public class Main {
             System.out.println("5. Ta bort verktyg");
             System.out.println("6. Logga in");
             System.out.println("7. Avsluta");
+            System.out.println("Menyval : ");
 
             try {
                 Scanner scanner = new Scanner(System.in);
@@ -31,28 +29,90 @@ public class Main {
                     System.out.println("Alla verktyg");
                     register.visaAllaVerktyg();
                 } else if (nummer == 2) {
-                    System.out.println("Ange namn på verktyg:");
-                    String namn = scanner.nextLine();
 
-                    Verktyg hittatVerktyg = register.sokVerktyg(namn);
+                    System.out.println("Söka verktyg efter namn eller volt?");
+                    String sokning = scanner.nextLine();
 
-                    if (hittatVerktyg != null) {
-                        hittatVerktyg.showInfo();
-                    } else {
-                        System.out.println("Verktyget hittades inte.");
-                    }
+                    register.sokVerktyg(sokning);
+
+
+
+
                 } else if (nummer == 3) {
-                    System.out.println("lägg till verktyg");
+
+                        if (inloggning.isAdmin()) {
+
+                            System.out.println("1. Manuellt verktyg");
+                            System.out.println("2. Elverktyg");
+
+                            int val = Integer.parseInt(scanner.nextLine());
+
+                            if (val == 1) {
+
+                                System.out.println("Namn:");
+                                String namn = scanner.nextLine();
+
+                                System.out.println("Dygnspris:");
+                                int dygnspris = Integer.parseInt(scanner.nextLine());
+
+                                register.laggTillVerktyg(
+                                        new ManuelltVerktyg(namn, dygnspris));
+
+                            } else if (val == 2) {
+
+                                System.out.println("Namn:");
+                                String namn = scanner.nextLine();
+
+                                System.out.println("Dygnspris:");
+                                int dygnspris = Integer.parseInt(scanner.nextLine());
+
+                                System.out.println("Watt:");
+                                int watt = Integer.parseInt(scanner.nextLine());
+
+                                System.out.println("Volt:");
+                                int volt = Integer.parseInt(scanner.nextLine());
+
+                                register.laggTillVerktyg(
+                                        new ElVerktyg(namn, dygnspris, watt, volt));
+
+                            } else {
+
+                                System.out.println("Ogiltigt val.");
+                            }
+
+                        } else {
+
+                            System.out.println("Endast admin kan lägga till verktyg.");
+                        }
+
+
+
+
+
+
+
                 } else if (nummer == 4) {
-                    System.out.println("ändra verktyg");
+
+                    if (inloggning.isAdmin()) {
+
+                        System.out.println("Ange verktygets ID:");
+                        int id = Integer.parseInt(scanner.nextLine());
+
+                        System.out.println("Ange nytt dygnspris:");
+                        int nyttPris = Integer.parseInt(scanner.nextLine());
+
+                        register.uppdateraDygnspris(id, nyttPris);
+
+                    } else {
+                        System.out.println("Endast admin kan ändra dygnspriset.");
+                    }
                 } else if (nummer == 5) {;
-                    try {
+
                         System.out.println("Ange verkytgs-id på det verktyg du vill ta bort:");
                         int id = Integer.parseInt(scanner.nextLine());
                         register.taBortVerktyg(id);
-                    } catch (NumberFormatException e) {
-                        System.out.println("Du måste skriva ett nummer.");
-                    }
+
+
                 } else if (nummer == 6) {
                     System.out.println("Användarnamn:");
                     String anvandarnamn = scanner.nextLine();
@@ -72,7 +132,7 @@ public class Main {
                     System.out.println("Ogiltigt menyval.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("Du måste skriva en siffra.");
+                System.out.println("Du måste skriva en sifffffffffffra.");
             }
 
         }

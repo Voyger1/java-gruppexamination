@@ -6,7 +6,7 @@ public class VerktygsRegister {
     private ArrayList<Verktyg> verktygLista = new ArrayList<>();
 
     public VerktygsRegister() {
-        verktygLista.add(new ElVerktyg("Spikpistol", 200, 500, 18));
+        verktygLista.add(new ElVerktyg("Spikpistol", 200, 500, 8));
         verktygLista.add(new ElVerktyg("Borrmaskin", 150, 800, 18));
         verktygLista.add(new ManuelltVerktyg("Hammare", 70));
         verktygLista.add(new ManuelltVerktyg("Skruvmejsel", 40));
@@ -64,15 +64,32 @@ public class VerktygsRegister {
             System.out.println("-------------------");
         }
     }
-    public Verktyg sokVerktyg(String namn) {
+    public void sokVerktyg(String sokning) {
 
-        for (Verktyg verktyg : verktygLista) {
+        boolean hittad = false;
 
-            if (verktyg.getNamn().equalsIgnoreCase(namn)) {
-                return verktyg;
+        for (Verktyg v : verktygLista) {
+
+            if (v.getNamn().toLowerCase().contains(sokning.toLowerCase())) {
+                v.showInfo();
+                hittad = true;
+            }
+
+            else if (v instanceof ElVerktyg) {
+                ElVerktyg e = (ElVerktyg) v;
+
+                if (String.valueOf(e.getVolt()).contains(sokning)) {
+                    e.showInfo();
+                    hittad = true;
+                }
             }
         }
 
-        return null;
+        if (!hittad) {
+            System.out.println("Inga träffar hittades.");
+        }
     }
-}
+            }
+
+
+
