@@ -106,7 +106,7 @@ public class Main {
                     } else {
                         System.out.println("Endast admin kan ändra dygnspriset.");
                     }
-                } else if (nummer == 5) {;
+                } else if (nummer == 5) {
 
                         System.out.println("Ange verkytgs-id på det verktyg du vill ta bort:");
                         int id = Integer.parseInt(scanner.nextLine());
@@ -121,7 +121,6 @@ public class Main {
                     String losenord = scanner.nextLine();
 
                     if (inloggning.loggaIn(anvandarnamn, losenord)) {
-
                         System.out.println("Inloggad som: " +
                                 inloggning.getRoll());}
 
@@ -132,7 +131,7 @@ public class Main {
                     System.out.println("Ogiltigt menyval.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("Du måste skriva en sifffffffffffra.");
+                System.out.println("Du måste skriva en siffra.");
             }
 
         }
