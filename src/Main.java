@@ -108,9 +108,15 @@ public class Main {
                     }
                 } else if (nummer == 5) {
 
-                        System.out.println("Ange verkytgs-id på det verktyg du vill ta bort:");
+                    if (inloggning.isAdmin()) {
+                        System.out.println("Ange verktygets ID på det verktyg du vill ta bort:");
                         int id = Integer.parseInt(scanner.nextLine());
+
                         register.taBortVerktyg(id);
+
+                    } else {
+                        System.out.println("Endast admin kan ta bort verktyg.");
+                    }
 
 
                 } else if (nummer == 6) {
@@ -132,10 +138,10 @@ public class Main {
                 }
             } catch (NumberFormatException e) {
                 System.out.println("Du måste skriva en siffra.");
+
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
-
         }
-
     }
 }
-
